@@ -18,8 +18,8 @@ const socials = [
   },
   {
     icon: <SiGmail />,
-    url: "mailto:pacanza.berns4884@gmail.com",
-    label: "Email",
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=pacanza.berns4884%40gmail.com",
+    label: "Compose in Gmail",
   },
   {
     name: "Facebook",

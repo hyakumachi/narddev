@@ -26,7 +26,7 @@ const Contact = () => (
     <p className="mb-4 text-[0.95rem] text-muted">
       Feel free to reach out on any of the platforms below.
     </p>
-    <a href="mailto:pacanza.berns4884@gmail.com" className="mail-card-link">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pacanza.berns4884%40gmail.com" target="_blank" rel="noopener noreferrer" className="mail-card-link">
       <div className="flex min-w-[260px] max-w-full items-center gap-[0.6rem] py-[0.45rem] pr-[1.1rem] pl-[0.8rem] text-[1rem] [@media(max-width:540px)]:text-center">
         <FaEnvelope className="mail-icon" />
         <div>
