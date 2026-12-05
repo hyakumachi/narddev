@@ -1,92 +1,123 @@
-import React from "react";
+import { useRef, useState } from "react";
+import { FiArrowRight, FiGithub, FiGlobe, FiPackage, FiPrinter } from "react-icons/fi";
+import rideviaHomepage from "./ridevia-homepage.png";
+import odinCalc from "./odin-calc.webp";
+import odinInfo from "./odin-info-site.webp";
+import masterBall from "./pokemon-masterball.png";
+import samahanHomepage from "./samahan-homepage.webp";
 import "./Featured.css";
-import proj1 from "/src/assets/ftproj1.png";
-import proj2 from "/src/assets/ftproj2.png";
-import proj3 from "/src/assets/ftproj3.png";
-import { FiGithub, FiGlobe } from "react-icons/fi";
 
-const projects = [
+const featuredProjects = [
   {
-    date: "April 2025",
-    name: "La Salle Davao",
-    description:
-      'I recreated the DLSU website as "De La Salle Davao" with my own design, using the original as a reference.',
-    stack: ["React", "CSS", "Javascript"],
-    img: proj1,
-    source: "https://github.com/hyakumachi/la-salle-davao",
-    demo: "https://la-salle-davao.vercel.app",
+    name: "Ridevia",
+    screenshot: rideviaHomepage,
+    description: "A car rental app where guests check availability and reserve vehicles, and staff manage the fleet and bookings.",
+    stack: ["React", "Vite", "Tailwind CSS", "Supabase"],
+    source: "https://github.com/hyakumachi/Ridevia",
   },
   {
-    date: "May 2025",
-    name: "User Management System",
-    description:
-      "A simple user management system that displays user data with search and filter features, and shows full user details in a modal.",
-    stack: ["HTML", "CSS", "Javascript"],
-    img: proj2,
-    source: "https://github.com/hyakumachi/PacanzaUserSystem",
-    demo: null,
-  },
-  {
-    date: "April 2025",
-    name: "Landing Page",
-    description: "A landing page exercise from The Odin Project.",
-    stack: ["HTML", "CSS", "Github Pages"],
-    img: proj3,
-    source: "https://github.com/hyakumachi/odin-landing_page",
-    demo: "https://hyakumachi.github.io/odin-landing_page/",
+    name: "SAMAHAN Website 2025-26",
+    screenshot: samahanHomepage,
+    description: "Ateneo de Davao’s student government website, with guides, office directories, and monthly reports for students.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    source: "https://github.com/SAMAHAN-Systems-Development/samahan-frontend",
   },
 ];
 
-const Featured = () => {
+const allProjects = [
+  ...featuredProjects,
+  {
+    name: "Odin Inventory App",
+    icon: <FiPackage />,
+    description: "An inventory manager for organizing items by category and tracking prices and stock levels.",
+    stack: ["Node.js", "Express", "EJS", "PostgreSQL"],
+    source: "https://github.com/hyakumachi/odin-inventory-app",
+  },
+  {
+    name: "Odin Info Site",
+    screenshot: odinInfo,
+    description: "A profile of fighting game competitor Daigo Umehara, with career highlights and a look at EVO Moment 37.",
+    stack: ["Express", "HTML", "Tailwind CSS"],
+    source: "https://github.com/hyakumachi/odin-info-site",
+    demo: "https://hyakumachi.github.io/odin-info-site/",
+  },
+  {
+    name: "Odin Calc",
+    screenshot: odinCalc,
+    description: "A browser calculator with keyboard input, decimal arithmetic, and chained operations.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    source: "https://github.com/hyakumachi/odin-calc",
+    demo: "https://hyakumachi.github.io/odin-calc/",
+  },
+  {
+    name: "Pokémon React",
+    logo: masterBall,
+    description: "Play as Gengar in a turn-based battle against Reshiram. Choose a move and watch each Pokémon’s HP change.",
+    stack: ["React", "JavaScript", "CSS"],
+    source: "https://github.com/hyakumachi/pokemon-react",
+  },
+  {
+    name: "PrintSari",
+    icon: <FiPrinter />,
+    description: "A print shop management app for point-of-sale orders, inventory, expenses, and financial reporting.",
+    stack: ["Flutter", "Dart", "Supabase"],
+    source: "https://github.com/GuyWithBag/printsari_sia",
+  },
+];
+
+const buttonStyle = "inline-flex items-center gap-1.5 rounded-[20px] border border-solid border-ink bg-(--page-bg) px-3 py-1.5 text-[0.75rem] leading-none font-semibold text-ink hover:bg-ink hover:text-inverse focus:bg-ink focus:text-inverse";
+
+const Featured = ({ showAll = false }) => {
+  const dialog = useRef(null);
+  const [selected, setSelected] = useState(null);
+
+  function openImage(project) {
+    setSelected(project);
+    dialog.current.showModal();
+  }
+
+  const Heading = showAll ? "h1" : "h2";
   return (
-    <div className="container">
-      <h2 className="title">Featured Projects</h2>
-      <p className="desc">
-        Showcasing web projects that highlight my skills in design, development,
-        and problem-solving using various technologies.
-      </p>
-      {projects.map((project, index) => (
-        <div className="featured-card" key={index}>
-          <div className="event-info">
-            <div className="event-date">{project.date}</div>
-            <div className="event-name">{project.name}</div>
-            <div className="event-stack-row">
-              {project.stack.map((tech, tIdx) => (
-                <div className="event-stack" key={tIdx}>
-                  {tech}
-                </div>
-              ))}
-            </div>
-            <div className="event-desc">{project.description}</div>
-            <div className="event-buttons">
-              <a
-                className="event-btn"
-                href={project.source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FiGithub style={{ marginRight: 6, marginBottom: -2 }} />
-                Source Code
-              </a>
-              {project.demo && (
-                <a
-                  className="event-btn"
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FiGlobe style={{ marginRight: 6, marginBottom: -2 }} />
-                  Live Demo
-                </a>
+    <section id="projects" className="page-width scroll-mt-[75px]">
+      <header className="mb-4 flex items-baseline justify-between gap-3">
+        <Heading className="m-0 text-[1.5rem] font-normal">{showAll ? "Projects" : "Featured Projects"}</Heading>
+        {!showAll && <a href="/projects/" className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted hover:text-ink">
+          View more <FiArrowRight aria-hidden="true" />
+        </a>}
+      </header>
+      <div className="grid gap-4 min-[620px]:grid-cols-2">
+        {(showAll ? allProjects : featuredProjects).map((project) => (
+          <article key={project.name} className="project-card flex min-w-0 flex-col rounded-xl p-4">
+            <div className="mb-4 grid aspect-video place-items-center rounded-lg bg-(--card-bg)">
+              {project.screenshot || project.logo ? (
+                <button type="button" onClick={() => openImage(project)} aria-haspopup="dialog"
+                  aria-label={`Enlarge ${project.name} image`} className="grid size-full cursor-zoom-in place-items-center border-0 bg-transparent p-0">
+                  <img src={project.screenshot || project.logo} alt="" className={project.screenshot ? "block w-full rounded-lg" : "size-16 object-contain"} />
+                </button>
+              ) : (
+                <span aria-hidden="true" className="flex text-5xl text-muted">{project.icon}</span>
               )}
             </div>
-          </div>
-          <div className="event-pic">
-            <img src={project.img} alt={project.name} />
-          </div>
-        </div>
-      ))}
-    </div>
+            <h3 className="m-0 text-lg font-semibold">{project.name}</h3>
+            <p className="mt-2 mb-4 text-sm leading-normal text-muted">{project.description}</p>
+            <div className="mt-auto flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span key={tech} className="inline-flex items-center whitespace-nowrap rounded-[5px] border border-solid border-ink bg-ink px-2 py-0.5 text-[11px] font-medium tracking-[0.03em] text-inverse">{tech}</span>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.demo && <a className={buttonStyle} href={project.demo} target="_blank" rel="noopener noreferrer"><FiGlobe aria-hidden="true" />Live Demo</a>}
+              <a className={buttonStyle} href={project.source} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" />Source Code</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <dialog ref={dialog} className="project-image-dialog" aria-label={`${selected?.name ?? "Project"} image`}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+        {selected && <img src={selected.screenshot || selected.logo} alt={`${selected.name} ${selected.screenshot ? "screenshot" : "logo"}`} />}
+        <button type="button" aria-label="Close image" onClick={() => dialog.current.close()}>×</button>
+      </dialog>
+    </section>
   );
 };
 

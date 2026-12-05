@@ -1,10 +1,7 @@
 import React from "react";
 import "./TechStack.css";
-import { SiTypescript } from "react-icons/si";
+import { SiNextdotjs, SiSupabase, SiTailwindcss, SiTypescript } from "react-icons/si";
 import { FaReact } from "react-icons/fa";
-import { SiMysql } from "react-icons/si";
-import { SiNestjs } from "react-icons/si";
-import { SiTailwindcss } from "react-icons/si";
 
 const stack = [
   {
@@ -23,30 +20,30 @@ const stack = [
     className: "tailwind-icon",
   },
   {
-    name: "MySQL",
-    icon: <SiMysql />,
-    className: "mysql-icon",
+    name: "Supabase",
+    icon: <SiSupabase />,
+    className: "supabase-icon",
   },
   {
-    name: "NestJS",
-    icon: <SiNestjs />,
-    className: "nestjs-icon",
+    name: "Next.js",
+    icon: <SiNextdotjs />,
+    className: "nextjs-icon",
   },
 ];
 
 const TechStack = () => {
   return (
-    <div className="container">
+    <div className="page-width">
       <h2 className="title">Tech Stack</h2>
       <p className="desc">
         A selection of modern tools that I use to build scalable, high-quality
         web applications.
       </p>
-      <div className="stack-icons">
+      <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
         {stack.map((tech, index) => (
           <div className={`tech-card ${tech.className}`} key={index}>
             <div className="tech-icon">{tech.icon}</div>
-            <div className="tech-name">{tech.name}</div>
+            <div className="text-[0.85rem] text-ink">{tech.name}</div>
           </div>
         ))}
       </div>

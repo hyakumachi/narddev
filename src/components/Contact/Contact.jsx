@@ -21,13 +21,13 @@ const socials = [
 ];
 
 const Contact = () => (
-  <div className="contact-wrapper">
-    <h2 className="contact-title">Connect with me</h2>
-    <p className="contact-sub">
+  <div id="contact" className="contact-section scroll-mt-[75px] pb-[1.2rem] text-center">
+    <h2 className="mt-0 mb-2 text-[1.5rem] font-semibold">Connect with me</h2>
+    <p className="mb-4 text-[0.95rem] text-muted">
       Feel free to reach out on any of the platforms below.
     </p>
     <a href="mailto:pacanza.berns4884@gmail.com" className="mail-card-link">
-      <div className="mail-card-inner">
+      <div className="flex min-w-[260px] max-w-full items-center gap-[0.6rem] py-[0.45rem] pr-[1.1rem] pl-[0.8rem] text-[1rem] [@media(max-width:540px)]:text-center">
         <FaEnvelope className="mail-icon" />
         <div>
           <div className="mail-label">Mail me</div>
@@ -35,8 +35,8 @@ const Contact = () => (
         </div>
       </div>
     </a>
-    <div className="contact-or">or</div>
-    <div className="contact-icons-row">
+    <div className="mt-[0.45rem] mb-[0.15rem] text-[1rem] text-muted">or</div>
+    <div className="mt-[0.1rem] flex flex-wrap justify-center gap-x-[0.42rem] gap-y-[0.3rem]">
       {socials.map(({ name, icon, url }) => (
         <a
           key={name}
